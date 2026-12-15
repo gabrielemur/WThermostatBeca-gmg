@@ -6,10 +6,10 @@
 
 **There is currently no active beta release.**
 
-The previous beta (`2026.12.1-beta1-gmg`) has been promoted to stable release **[`2026.12.1-gmg`](https://github.com/gabriele-mg/WThermostatBeca-gmg/releases/tag/v2026.12.1-gmg)**:
+The previous beta (`2026.12.1-beta1-gmg`) has been promoted to stable release **[`2026.12.1-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/releases/tag/v2026.12.1-gmg)**:
 * Use the stable documentation in [`README.md`](README.md).
 * Review the full release notes in [`Changes.md`](Changes.md).
-* Download official stable binaries from [Latest Releases](https://github.com/gabriele-mg/WThermostatBeca-gmg/releases/latest) (all pre-releases and archives are visible on [GitHub Releases](https://github.com/gabriele-mg/WThermostatBeca-gmg/releases)).
+* Download official stable binaries from [Latest Releases](https://github.com/gmg-design/WThermostatBeca-gmg/releases/latest) (all pre-releases and archives are visible on [GitHub Releases](https://github.com/gmg-design/WThermostatBeca-gmg/releases)).
 
 ---
 
@@ -32,7 +32,7 @@ When a new beta pre-release is published here:
 4. **How to roll back cleanly**:
    * You can return to the latest stable `2026.12.x-gmg` build directly via `/firmware` (or via `wthermostat-minimal-*.bin.gz`).
    * To downgrade back to `1.22-fas` or `1.23.beta1-fas`, always follow the two-step procedure in [Flashing.md — Option 4](Flashing.md#option-4-ota-upgrade-from-122-fas--downgrade-via-wthermostat-minimal).
-5. **Report beta feedback**: open an issue on [GitHub Issues](https://github.com/gabriele-mg/WThermostatBeca-gmg/issues) including the exact firmware version, thermostat model (`BHT-002-GxLW`, `BAC-002-ALW`, etc.), MCU ID from `/info`, and sanitized logs from `/logging_weblog` or MQTT (`tele/log`).
+5. **Report beta feedback**: open an issue on [GitHub Issues](https://github.com/gmg-design/WThermostatBeca-gmg/issues) including the exact firmware version, thermostat model (`BHT-002-GxLW`, `BAC-002-ALW`, etc.), MCU ID from `/info`, and sanitized logs from `/logging_weblog` or MQTT (`tele/log`).
 
 ---
 
@@ -40,4 +40,4 @@ When a new beta pre-release is published here:
 
 | Beta Version | Date | Status | Highlights |
 | :--- | :--- | :--- | :--- |
-| `2026.12.1-beta1-gmg` | 2026-12-10 | Promoted to stable **[`2026.12.1-gmg`](https://github.com/gabriele-mg/WThermostatBeca-gmg/releases/tag/v2026.12.1-gmg)** | Modular Dark/Light Web UI (`/config`), 270° SVG rotary dial, HTTP JSON & Control API (`/api/state`, `/api/control`, `/api/hassdiscovery`), tabbed 24h timeline schedule editor with validation/rollback, WebLog controls, and fixed `/things/thermostat/schedules`. |
+| `2026.12.1-beta1-gmg` | 2026-12-10 | Promoted to stable **[`2026.12.1-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/releases/tag/v2026.12.1-gmg)** | Modular Dark/Light Web UI (`/config`), 270° SVG rotary dial, HTTP JSON & Control API (`/api/state`, `/api/control`, `/api/hassdiscovery`), tabbed 24h timeline schedule editor with validation/rollback, WebLog controls, and fixed `/things/thermostat/schedules`. |

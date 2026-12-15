@@ -32,8 +32,8 @@ const static char* DEFAULT_TIME_STD PROGMEM = "0,10,0,3,60";
 
 const static char HTTP_TEXT_CLOCK_HOWTO[] PROGMEM = R"=====(
 <div class="hint-box">
-See <a href="https://github.com/gabriele-mg/WThermostatBeca-gmg/blob/master/Configuration.md#6-configure-clock-settings"
-target="_blank">github.com/gabriele-mg/WThermostatBeca-gmg/blob/master/Configuration.md</a> 
+See <a href="https://github.com/gmg-design/WThermostatBeca-gmg/blob/master/Configuration.md#6-configure-clock-settings"
+target="_blank">github.com/gmg-design/WThermostatBeca-gmg/blob/master/Configuration.md</a> 
 for Howto set Timezone and Daylight-Savings
 </div>
 )=====";

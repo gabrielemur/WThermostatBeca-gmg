@@ -2,7 +2,7 @@
 
 ## Version 2026.12.3-gmg (2026-12-11)
 
-**Release:** [`v2026.12.3-gmg`](https://github.com/gabriele-mg/WThermostatBeca-gmg/releases/tag/v2026.12.3-gmg) · **Diff:** [`v2026.12.2-gmg...v2026.12.3-gmg`](https://github.com/gabriele-mg/WThermostatBeca-gmg/compare/v2026.12.2-gmg...v2026.12.3-gmg)
+**Release:** [`v2026.12.3-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/releases/tag/v2026.12.3-gmg) · **Diff:** [`v2026.12.2-gmg...v2026.12.3-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/compare/v2026.12.2-gmg...v2026.12.3-gmg)
 
 Feature release adding configurable **mDNS (`.local`)** LAN discovery enabled by default with optional custom hostname support in Network settings.
 
@@ -18,7 +18,7 @@ Feature release adding configurable **mDNS (`.local`)** LAN discovery enabled by
 
 ## Version 2026.12.2-gmg (2026-12-10)
 
-**Release:** [`v2026.12.2-gmg`](https://github.com/gabriele-mg/WThermostatBeca-gmg/releases/tag/v2026.12.2-gmg) · **Diff:** [`v2026.12.1-gmg...v2026.12.2-gmg`](https://github.com/gabriele-mg/WThermostatBeca-gmg/compare/v2026.12.1-gmg...v2026.12.2-gmg)
+**Release:** [`v2026.12.2-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/releases/tag/v2026.12.2-gmg) · **Diff:** [`v2026.12.1-gmg...v2026.12.2-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/compare/v2026.12.1-gmg...v2026.12.2-gmg)
 
 Maintenance release focused on Web UI navigation stability on ESP8266, full mobile compatibility in the Weekly Schedules editor, and `.bin.gz` OTA file selection across mobile and desktop browsers.
 
@@ -50,7 +50,7 @@ Stable release (promoted from `2026.12.1-beta1-gmg`) introducing a modern, respo
   * WebSocket status pill (`Connected` / `Disconnected` / `Paused`), `Pause`, `Clear`, `Copy`, and `Auto-scroll` controls on `/logging_weblog`.
   * Confirmation prompt (`/thermostat_reinit` → `/save_thermostat_reinit?confirm=1`) before restarting the MCU serial handshake.
   * Added `Keypad Lock`, `Switch Back to Auto`, `MQTT Status`, and `MQTT Base Topic` rows to `/info`.
-  * Unified responsive styling across `/wifi`, `/clock`, `/thermostat`, `/logging`, `/info`, and `/firmware`, preserving WAdapter legacy JS globals (`eb`, `qs`, `sp`, `c`, `hideStaticIpGroup`, `hideMqttGroup`, `disableBtn`), dimming Floor Sensor when `BAC-002-ALW` is selected, adding an OTA size checker and `Back to Home` button on `/firmware`, and updating fork documentation links to `gabriele-mg/WThermostatBeca-gmg`.
+  * Unified responsive styling across `/wifi`, `/clock`, `/thermostat`, `/logging`, `/info`, and `/firmware`, preserving WAdapter legacy JS globals (`eb`, `qs`, `sp`, `c`, `hideStaticIpGroup`, `hideMqttGroup`, `disableBtn`), dimming Floor Sensor when `BAC-002-ALW` is selected, adding an OTA size checker and `Back to Home` button on `/firmware`, and updating fork documentation links to `gmg-design/WThermostatBeca-gmg`.
 * **Zero-Node.js Asset Packer (`pio/web_assets.py`, `platformio.ini`)**: deterministic Python 3 build hook packing `ui/{style.css,common.js,dial.js,home.js,schedules.js,weblog.js}` into gzipped `PROGMEM` arrays (`web_assets_gz.h`, `13,159 B` total gzipped in flash) for `wthermostat` and `wthermostat-debug` only (`wthermostat-minimal` remains excluded and unchanged).
 
 ### HTTP JSON & Control API (`WBecaDevice.h`)
@@ -67,7 +67,7 @@ Stable release (promoted from `2026.12.1-beta1-gmg`) introducing a modern, respo
 
 ## Version 2026.12.0-gmg (2026-12-09)
 
-Fork by @gabriele-mg based on `fashberg/WThermostatBeca` (`1.23.beta1-fas` / `b53a414`) and `klausahrenberg/WThermostatBeca`.
+Fork by @gmg-design based on `fashberg/WThermostatBeca` (`1.23.beta1-fas` / `b53a414`) and `klausahrenberg/WThermostatBeca`.
 
 ### Home Assistant MQTT Autodiscovery (HA 2024–2026)
 
