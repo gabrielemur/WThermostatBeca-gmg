@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>WThermostat</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?__VER__">
+  <link rel="alternate icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css?__VER__">
   <script defer src="/js?__VER__"></script>
   <script defer src="/ui/home.js?__VER__"></script>
@@ -13,8 +15,11 @@
     <div id="wt-app">
       <div class="top-bar">
         <div class="brand-wrap">
-          <div class="brand-title"><span id="wt-name">WThermostat</span></div>
-          <div class="brand-sub" id="wt-meta">Loading device...</div>
+          <span class="gmg-logo" role="img" aria-label="GMG"></span>
+          <div class="brand-text">
+            <div class="brand-title"><span id="wt-name">WThermostat</span></div>
+            <div class="brand-sub" id="wt-meta">Loading device...</div>
+          </div>
         </div>
         <div class="top-actions">
           <span id="wt-status" class="pill"><span class="dot"></span>Loading...</span>
@@ -22,11 +27,20 @@
           <button type="button" class="btn btn-sm" data-theme-toggle>Theme</button>
         </div>
       </div>
+      <div class="circuit-divider" aria-hidden="true">
+        <svg viewBox="0 0 800 12" preserveAspectRatio="none">
+          <line x1="0" y1="6" x2="260" y2="6" class="cb-blue"/>
+          <circle cx="264" cy="6" r="2.8" class="cb-node-blue"/>
+          <line x1="274" y1="6" x2="510" y2="6" class="cb-orange"/>
+          <circle cx="514" cy="6" r="2.8" class="cb-node-orange"/>
+          <line x1="524" y1="6" x2="800" y2="6" class="cb-blue"/>
+        </svg>
+      </div>
       <div class="dash-grid">
         <div class="card dial-card">
           <div id="wt-dial" class="dial"></div>
           <div class="stepper-row">
-            <button type="button" id="wt-minus" class="step-btn" aria-label="Decrease target">-</button>
+            <button type="button" id="wt-minus" class="step-btn" aria-label="Decrease target">&minus;</button>
             <button type="button" id="wt-power" class="power-btn is-off">Power Off</button>
             <button type="button" id="wt-plus" class="step-btn" aria-label="Increase target">+</button>
           </div>
@@ -68,7 +82,7 @@
           <strong>Schedule Program</strong>
           <span id="wt-next-sched">Loading schedule...</span>
         </div>
-        <a class="btn btn-sm btn-primary" href="/thermostat_schedules">Edit Schedules</a>
+        <a class="btn btn-sm btn-orange" href="/thermostat_schedules">Edit Schedules</a>
       </div>
       <details class="tools">
         <summary>Settings &amp; Device Tools</summary>

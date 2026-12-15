@@ -906,11 +906,12 @@ true ||
 				handleHttpReset(request);
 			} else if (url.equals(URI_FIRMWARE)){
 				handleHttpFirmwareUpdate(request);
+#ifdef MINIMAL
 			} else if (url.equals(URI_CSS)){
-				replyStatic(request, CT_TEXT_CSS, PAGE_CSS);
+				replyStatic(request, CT_TEXT_CSS, PAGE_CSS_GZ, PAGE_CSS_GZ_LEN, true);
 			} else if (url.equals(URI_JS)){
-				replyStatic(request, CT_TEXT_JS, PAGE_JS);
-#ifndef MINIMAL
+				replyStatic(request, CT_TEXT_JS, PAGE_JS_GZ, PAGE_JS_GZ_LEN, true);
+#else
 			} else if (url.equals(URI_FAVICON)){
 				replyStatic(request, CT_IMAGE_ICON, favicon_ico_gz, favicon_ico_gz_len, true);
 #endif
@@ -1638,7 +1639,7 @@ private:
 			page->print(F("Available sketch size: "));
 			page->print(ESP.getFreeSketchSpace());
 			page->print(STR_BYTE);
-			page->printf_P(HTTP_BODY_END);
+			page->printf_P(HTTP_HOME_BUTTON);
 			httpFooter(page);
 			request->send(page);
 		}

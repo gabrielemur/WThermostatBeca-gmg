@@ -35,10 +35,22 @@
 
     el.innerHTML =
       '<svg class="dial-ring" viewBox="0 0 220 220" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="gmgHeatGrad" x1="0%" y1="100%" x2="100%" y2="0%">' +
+            '<stop offset="0%" stop-color="#D94800"/>' +
+            '<stop offset="50%" stop-color="#FF6A00"/>' +
+            '<stop offset="100%" stop-color="#FFA200"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="gmgBlueGrad" x1="0%" y1="100%" x2="100%" y2="0%">' +
+            '<stop offset="0%" stop-color="#0057B8"/>' +
+            '<stop offset="55%" stop-color="#0088FF"/>' +
+            '<stop offset="100%" stop-color="#38B6FF"/>' +
+          '</linearGradient>' +
+        '</defs>' +
         '<g class="dial-ticks"></g>' +
         '<path class="dial-track"></path>' +
         '<path class="dial-progress"></path>' +
-        '<circle class="dial-thumb" r="9"></circle>' +
+        '<circle class="dial-thumb" r="8.5"></circle>' +
       '</svg>' +
       '<div class="dial-center">' +
         '<div class="dial-mode-label">---</div>' +
@@ -177,18 +189,20 @@
         el.classList.toggle('is-off', !st.power);
 
         var dialState = 'idle';
-        if (!st.power || st.action === 'off') dialState = 'off';
-        else if (st.ecoMode || st.preset === 'away') dialState = 'eco';
+        if (!st.power || st.mode === 'off' || st.action === 'off') dialState = 'off';
         else if (st.action === 'heating' || st.mode === 'heat') dialState = 'heat';
-        else if (st.action === 'cooling' || st.mode === 'cool' || st.action === 'fan') dialState = 'cool';
+        else if (st.action === 'cooling' || st.mode === 'cool' || st.action === 'fan' || st.mode === 'fan_only') dialState = 'cool';
+        else if (st.ecoMode || st.preset === 'away') dialState = 'eco';
         el.setAttribute('data-state', dialState);
 
         var label = !st.power ? 'Power Off'
           : (st.action === 'heating' ? 'Heating'
           : (st.action === 'cooling' ? 'Cooling'
           : (st.action === 'fan' ? 'Fan Only'
+          : (st.mode === 'heat' ? 'Heat Mode'
+          : (st.mode === 'cool' ? 'Cool Mode'
           : (st.mode === 'auto' ? 'Auto Schedule'
-          : (st.ecoMode ? 'Eco / Away' : 'Idle')))));
+          : (st.ecoMode ? 'Eco / Away' : 'Idle')))))));
         modeLabel.textContent = label;
 
         if (!dragging && st.targetTemperature !== null && st.targetTemperature !== undefined) {
@@ -202,6 +216,7 @@
         } else {
           floorLabel.hidden = true;
         }
+        return dialState;
       }
     };
   }

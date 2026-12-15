@@ -40,6 +40,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'seg-btn' + (activeVal === it[0] ? ' active' : '');
+      b.setAttribute('data-val', it[0]);
       b.textContent = it[1];
       b.disabled = !!(state && state.locked && it[2] !== 'allowLocked');
       b.addEventListener('click', function () { onSelect(it[0]); });
@@ -68,6 +69,9 @@
     } else if (state.action === 'heating') {
       stClass += ' heat';
       stText = 'Heating';
+    } else if (state.mode === 'heat') {
+      stClass += ' heat';
+      stText = 'Heat Ready';
     } else if (state.action === 'cooling') {
       stClass += ' cool';
       stText = 'Cooling';
@@ -91,7 +95,8 @@
       }
     }
 
-    dial.update(state);
+    var dialState = dial.update(state);
+    app.setAttribute('data-state', dialState || 'idle');
 
     elPower.className = 'power-btn ' + (state.power ? 'is-on' : 'is-off');
     elPower.textContent = state.power ? 'Power On' : 'Power Off';

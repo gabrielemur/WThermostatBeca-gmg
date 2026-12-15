@@ -141,6 +141,15 @@
     var bodyDiv = eb('bodyDiv');
     if (!bodyDiv) return;
 
+    // Ensure vector GMG SVG favicon on legacy subpages
+    if (document.head && !$('link[rel="icon"]', document.head)) {
+      var fav = document.createElement('link');
+      fav.rel = 'icon';
+      fav.type = 'image/svg+xml';
+      fav.href = '/favicon.svg';
+      document.head.appendChild(fav);
+    }
+
     // Dashboard owns its own top header
     if (!$('#wt-app') && !$('.top-bar', bodyDiv)) {
       var bar = document.createElement('div');
@@ -160,9 +169,26 @@
         var active = normPath === item[1];
         return '<a class="btn btn-sm' + (active ? ' btn-primary' : '') + '" href="' + item[1] + '">' + item[0] + '</a>';
       }).join('');
-      bar.innerHTML = '<div class="action-bar">' + navHtml + '</div>' +
+      bar.innerHTML =
+        '<a class="gmg-logo-link" href="/config" title="Back to Dashboard" aria-label="Home">' +
+          '<span class="gmg-logo gmg-logo-sm" role="img" aria-label="GMG"></span>' +
+        '</a>' +
+        '<div class="action-bar">' + navHtml + '</div>' +
         '<button type="button" class="btn btn-sm" data-theme-toggle>Theme</button>';
       bodyDiv.insertBefore(bar, bodyDiv.firstChild);
+
+      var divEl = document.createElement('div');
+      divEl.className = 'circuit-divider';
+      divEl.setAttribute('aria-hidden', 'true');
+      divEl.innerHTML =
+        '<svg viewBox="0 0 800 12" preserveAspectRatio="none">' +
+          '<line x1="0" y1="6" x2="260" y2="6" class="cb-blue"/>' +
+          '<circle cx="264" cy="6" r="2.8" class="cb-node-blue"/>' +
+          '<line x1="274" y1="6" x2="510" y2="6" class="cb-orange"/>' +
+          '<circle cx="514" cy="6" r="2.8" class="cb-node-orange"/>' +
+          '<line x1="524" y1="6" x2="800" y2="6" class="cb-blue"/>' +
+        '</svg>';
+      bodyDiv.insertBefore(divEl, bar.nextSibling);
 
       var activeBtn = $('.action-bar .btn-primary', bar);
       if (activeBtn && activeBtn.scrollIntoView) {

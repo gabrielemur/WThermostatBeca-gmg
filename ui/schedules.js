@@ -65,11 +65,11 @@
   }
 
   function tempColor(t) {
-    if (isNaN(t)) return '#475569';
-    if (t <= 17) return '#0284c7';
-    if (t <= 19.5) return '#0d9488';
-    if (t <= 21.5) return '#d97706';
-    return '#ea580c';
+    if (isNaN(t)) return '#4A6082';
+    if (t <= 17) return '#0057B8';
+    if (t <= 19.5) return '#0088FF';
+    if (t <= 21.5) return '#FF9100';
+    return '#FF6A00';
   }
 
   function dayLabel(d) {

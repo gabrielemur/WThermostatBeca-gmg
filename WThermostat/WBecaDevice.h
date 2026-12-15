@@ -1727,6 +1727,9 @@ public:
 		webServer->on("/ui/weblog.js", HTTP_GET, [this](AsyncWebServerRequest* request) {
 			sendGzipProgmem(request, "application/javascript; charset=utf-8", GMG_WEBLOG_JS_GZ, GMG_WEBLOG_JS_GZ_LEN, "public, max-age=86400");
 		});
+		webServer->on("/favicon.svg", HTTP_GET, [this](AsyncWebServerRequest* request) {
+			sendGzipProgmem(request, "image/svg+xml", GMG_FAVICON_SVG_GZ, GMG_FAVICON_SVG_GZ_LEN, "public, max-age=86400");
+		});
 		webServer->on("/config", HTTP_GET, [this](AsyncWebServerRequest* request) {
 			handleHttpHomeDashboard(request);
 		});

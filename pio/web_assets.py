@@ -78,6 +78,7 @@ def generate_header(project_dir: str, out_dir: str, version: str = None) -> str:
         ),
         ("GMG_SCHEDULES_JS_GZ", [os.path.join(ui_dir, "schedules.js")], _strip_js),
         ("GMG_WEBLOG_JS_GZ", [os.path.join(ui_dir, "weblog.js")], _strip_js),
+        ("GMG_FAVICON_SVG_GZ", [os.path.join(ui_dir, "favicon.svg")], _strip_html),
     ]
 
     ver_escaped = app_ver.replace("\\", "\\\\").replace('"', '\\"')
