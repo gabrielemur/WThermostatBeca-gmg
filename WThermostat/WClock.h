@@ -15,10 +15,6 @@
 #include <TimeLib.h>
 #include <WiFiUdp.h>
 
-#include "../lib/WAdapter/WAdapter/WDevice.h"
-#include "../lib/WAdapter/WAdapter/WNetwork.h"
-#include "Arduino.h"
-
 //#define NTPTESTSTART 1585555170 // Full Hour Test
 //#define NTPTESTSTART (1585447200 - 70 - (1*60*60)) // DST Test Berlin
 //#define NTPTESTSTART (1603594800 - 70 - (2*60*60)) // STD Test Berlin
@@ -32,8 +28,8 @@ const static char* DEFAULT_TIME_STD PROGMEM = "0,10,0,3,60";
 
 const static char HTTP_TEXT_CLOCK_HOWTO[] PROGMEM = R"=====(
 <div class="hint-box">
-See <a href="https://github.com/gmg-design/WThermostatBeca-gmg/blob/master/Configuration.md#6-configure-clock-settings"
-target="_blank">github.com/gmg-design/WThermostatBeca-gmg/blob/master/Configuration.md</a> 
+See <a href="https://github.com/gabrielemur/WThermostatBeca-gmg/blob/master/Configuration.md#6-configure-clock-settings"
+target="_blank">github.com/gabrielemur/WThermostatBeca-gmg/blob/master/Configuration.md</a> 
 for Howto set Timezone and Daylight-Savings
 </div>
 )=====";
