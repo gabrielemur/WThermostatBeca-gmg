@@ -15,6 +15,10 @@
 #include <TimeLib.h>
 #include <WiFiUdp.h>
 
+#include "../lib/WAdapter/WAdapter/WDevice.h"
+#include "../lib/WAdapter/WAdapter/WNetwork.h"
+#include "Arduino.h"
+
 //#define NTPTESTSTART 1585555170 // Full Hour Test
 //#define NTPTESTSTART (1585447200 - 70 - (1*60*60)) // DST Test Berlin
 //#define NTPTESTSTART (1603594800 - 70 - (2*60*60)) // STD Test Berlin
