@@ -2,14 +2,14 @@
 
 ## Version 2026.12.4-gmg (2026-12-15)
 
-**Release:** [`v2026.12.4-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/releases/tag/v2026.12.4-gmg) · **Diff:** [`v2026.12.3-gmg...v2026.12.4-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/compare/v2026.12.3-gmg...v2026.12.4-gmg)
+**Release:** [`v2026.12.4-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.4-gmg) · **Diff:** [`v2026.12.3-gmg...v2026.12.4-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/compare/v2026.12.3-gmg...v2026.12.4-gmg)
 
 UX/UI refresh applying the **GMG Design** visual theme and official logos across both the full Web UI and the `-minimal` firmware interface.
 
 ### GMG Design Theme, Branding & UX Improvements (`ui/`, `WBecaDevice.h`, `WHtmlPages.h`, `WNetwork.h`, `pio/web_assets.py`)
 * **Unified GMG Design visual language**: refreshed Dark and Light themes (`ui/style.css`, `ui/home.html`, `ui/common.js`, `ui/dial.js`, `ui/home.js`, `ui/schedules.js`) with GMG Design palette, typography, refined rotary dial and schedule controls, and consistent component hierarchy across all pages.
 * **Official GMG Design logos & SVG favicon**: added `ui/favicon.svg` packed into `PROGMEM` (`pio/web_assets.py`, `WBecaDevice.h`) and integrated the official GMG Design branding across both the full dashboard and the `-minimal` firmware web pages (`lib/WAdapter/WAdapter/WHtmlPages.h`, `WNetwork.h`).
-* **Repository & documentation links**: updated all project URLs and embedded configuration links to [`gmg-design/WThermostatBeca-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg).
+* **Repository & documentation links**: updated all project URLs and embedded configuration links to [`gmg-design/WThermostatBeca-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg).
 
 ### Build Sizes (`2026.12.4-gmg`, ESP8266 1 MB)
 * **`wthermostat-2026.12.4-gmg`**: `484,352 B` `.bin` / `345,311 B` `.bin.gz` (Flash `46.9%` / `480,203 B`, RAM `42.2%` / `34,548 B`).
@@ -17,7 +17,7 @@ UX/UI refresh applying the **GMG Design** visual theme and official logos across
 
 ## Version 2026.12.3-gmg (2026-12-11)
 
-**Release:** [`v2026.12.3-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/releases/tag/v2026.12.3-gmg) · **Diff:** [`v2026.12.2-gmg...v2026.12.3-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/compare/v2026.12.2-gmg...v2026.12.3-gmg)
+**Release:** [`v2026.12.3-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.3-gmg) · **Diff:** [`v2026.12.2-gmg...v2026.12.3-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/compare/v2026.12.2-gmg...v2026.12.3-gmg)
 
 Feature release adding configurable **mDNS (`.local`)** LAN discovery enabled by default with optional custom hostname support in Network settings.
 
@@ -33,7 +33,7 @@ Feature release adding configurable **mDNS (`.local`)** LAN discovery enabled by
 
 ## Version 2026.12.2-gmg (2026-12-10)
 
-**Release:** [`v2026.12.2-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/releases/tag/v2026.12.2-gmg) · **Diff:** [`v2026.12.1-gmg...v2026.12.2-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/compare/v2026.12.1-gmg...v2026.12.2-gmg)
+**Release:** [`v2026.12.2-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.2-gmg) · **Diff:** [`v2026.12.1-gmg...v2026.12.2-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/compare/v2026.12.1-gmg...v2026.12.2-gmg)
 
 Maintenance release focused on Web UI navigation stability on ESP8266, full mobile compatibility in the Weekly Schedules editor, and `.bin.gz` OTA file selection across mobile and desktop browsers.
 
