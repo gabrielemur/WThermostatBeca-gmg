@@ -189,8 +189,8 @@
 
         var dialState = 'idle';
         if (!st.power || st.mode === 'off' || st.action === 'off') dialState = 'off';
-        else if (st.action === 'heating' || st.mode === 'heat') dialState = 'heat';
-        else if (st.action === 'cooling' || st.mode === 'cool' || st.action === 'fan' || st.mode === 'fan_only') dialState = 'cool';
+        else if (st.action === 'heating') dialState = 'heat';
+        else if (st.action === 'cooling' || st.action === 'fan') dialState = 'cool';
         else if (st.ecoMode || st.preset === 'away') dialState = 'eco';
         el.setAttribute('data-state', dialState);
 
@@ -198,9 +198,9 @@
           : (st.action === 'heating' ? 'Heating'
           : (st.action === 'cooling' ? 'Cooling'
           : (st.action === 'fan' ? 'Fan only'
-          : (st.mode === 'heat' ? 'Heat mode'
-          : (st.mode === 'cool' ? 'Cool mode'
-          : (st.mode === 'auto' ? 'Auto schedule'
+          : (st.mode === 'heat' ? 'Heat · Idle'
+          : (st.mode === 'cool' ? 'Cool · Idle'
+          : (st.mode === 'auto' ? 'Auto · Idle'
           : (st.ecoMode ? 'Eco / Away' : 'Idle')))))));
         modeLabel.textContent = label;
 

@@ -399,6 +399,7 @@ hr {
 .dial[data-state="heat"] .dial-progress { stroke: url(#gmgHeatGrad); }
 .dial[data-state="cool"] .dial-progress { stroke: url(#gmgBlueGrad); }
 .dial[data-state="eco"] .dial-progress { stroke: var(--eco); }
+.dial[data-state="idle"] .dial-progress { stroke: var(--muted); }
 .dial[data-state="off"] .dial-progress { stroke: var(--off); }
 
 .dial-thumb {
@@ -411,6 +412,7 @@ hr {
 .dial[data-state="heat"] .dial-thumb { stroke: var(--heat); }
 .dial[data-state="cool"] .dial-thumb { stroke: var(--cool); }
 .dial[data-state="eco"] .dial-thumb { stroke: var(--eco); }
+.dial[data-state="idle"] .dial-thumb { stroke: var(--muted); }
 .dial[data-state="off"] .dial-thumb { stroke: var(--off); }
 
 .dial-ticks line {

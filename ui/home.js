@@ -76,11 +76,12 @@
       stClass += ' heat';
       stText = 'Heating';
     } else if (state.mode === 'heat') {
-      stClass += ' heat';
-      stText = 'Heat';
+      stText = 'Heat · Idle';
     } else if (state.action === 'cooling') {
       stClass += ' cool';
       stText = 'Cooling';
+    } else if (state.mode === 'cool') {
+      stText = 'Cool · Idle';
     } else if (state.action === 'fan') {
       stClass += ' cool';
       stText = 'Fan';
