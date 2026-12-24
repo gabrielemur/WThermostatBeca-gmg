@@ -13,7 +13,7 @@
 #endif
 const static char GMG_THERM_INFO[]                  PROGMEM = R"=====(
 <div class="hint-box">
-	Docs: <a href="https://github.com/gmg-design/WThermostatBeca-gmg/blob/master/Configuration.md" target="_blank">Configuration.md</a>
+	Docs: <a href="https://github.com/gabrielemur/WThermostatBeca-gmg/blob/master/Configuration.md" target="_blank">Configuration.md</a>
 </div>
 )=====";
 

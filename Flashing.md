@@ -16,7 +16,7 @@ There are 4 options to flash or update the firmware on the device:
 
 ## Download pre-built binaries
 
-Pre-built binaries can be downloaded at [releases-page](https://github.com/gmg-design/WThermostatBeca-gmg/releases). Historical upstream `fashberg` releases (`1.22-fas`, `1.23.beta1-fas`) for rollback are archived at <https://github.com/fashberg/WThermostatBeca/releases>.
+Pre-built binaries can be downloaded at [releases-page](https://github.com/gabrielemur/WThermostatBeca-gmg/releases). Historical upstream `fashberg` releases (`1.22-fas`, `1.23.beta1-fas`) for rollback are archived at <https://github.com/fashberg/WThermostatBeca/releases>.
 
 ## Option 1: Use tuya-convert
 
@@ -54,7 +54,7 @@ Steps to flash device running pre 2020 tuya-firmware using tuya-convert:
 
 1. Prepare Tuya-Convert, see <https://github.com/ct-Open-Source/tuya-convert#procedure>
 
-2. Download the `wthermostat-2026.12.5-gmg.bin` binary from <https://github.com/gmg-design/WThermostatBeca-gmg/releases> and place it in the ```/files/``` folder before starting the flash procedure.
+2. Download the `wthermostat-2026.12.5-gmg.bin` binary from <https://github.com/gabrielemur/WThermostatBeca-gmg/releases> and place it in the ```/files/``` folder before starting the flash procedure.
 
 3. Connect device to 230 Volt
 
@@ -321,7 +321,7 @@ Both `.bin` and compressed `.bin.gz` images are supported directly in `/firmware
 
 Always step through **`wthermostat-minimal-*.bin.gz`** when downgrading to `1.22-fas` or `1.23.beta1-fas`:
 
-1. Download **`wthermostat-minimal-2026.12.5-gmg.bin.gz`** from this fork's [Releases](https://github.com/gmg-design/WThermostatBeca-gmg/releases) and the target firmware (e.g., **`wthermostat-1.22-fas.bin.gz`** or **`wthermostat-1.23.beta1-fas.bin.gz`**) from [fashberg/WThermostatBeca/releases](https://github.com/fashberg/WThermostatBeca/releases).
+1. Download **`wthermostat-minimal-2026.12.5-gmg.bin.gz`** from this fork's [Releases](https://github.com/gabrielemur/WThermostatBeca-gmg/releases) and the target firmware (e.g., **`wthermostat-1.22-fas.bin.gz`** or **`wthermostat-1.23.beta1-fas.bin.gz`**) from [fashberg/WThermostatBeca/releases](https://github.com/fashberg/WThermostatBeca/releases).
 2. Open `http://<device_ip>/` and click **Reboot** to free RAM.
 3. Open `http://<device_ip>/firmware`, upload **`wthermostat-minimal-2026.12.5-gmg.bin.gz`**, and wait ~15–30 seconds for reboot into `-minimal`.
 4. Reopen `http://<device_ip>/firmware`.

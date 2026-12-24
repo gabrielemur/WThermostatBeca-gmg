@@ -2,12 +2,12 @@
 
 Local open-source firmware replacing Tuya's cloud module software on **ESP8266-based Beca, Moes, and Qiumi Wi-Fi thermostats** (`BHT-002`, `BHT-3000`, `BHT-6000`, `BAC-002` / `BAC-1000`). Control your thermostat from any browser on your LAN or integrate it with **Home Assistant** and **MQTT** — zero cloud dependencies, while the thermostat's MCU continues running its display, sensors, relay safety, and stored schedules.
 
-**Latest release: [`2026.12.5-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/releases/latest)** · [Web UI](#local-web-interface) · [Hardware](#hardware-compatibility) · [Upgrade & Downgrade](#upgrading--downgrading) · [Home Assistant](#home-assistant-integration) · [Changelog](Changes.md#version-2026125-gmg-2026-12-24) · [Beta Channel](BETA.md)
+**Latest release: [`2026.12.5-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/latest)** · [Web UI](#local-web-interface) · [Hardware](#hardware-compatibility) · [Upgrade & Downgrade](#upgrading--downgrading) · [Home Assistant](#home-assistant-integration) · [Changelog](Changes.md#version-2026125-gmg-2026-12-24) · [Beta Channel](BETA.md)
 
-[![Release](https://img.shields.io/github/v/release/gmg-design/WThermostatBeca-gmg?label=release)](https://github.com/gmg-design/WThermostatBeca-gmg/releases/latest)
+[![Release](https://img.shields.io/github/v/release/gabrielemur/WThermostatBeca-gmg?label=release)](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/latest)
 [![Beta Channel](https://img.shields.io/badge/beta%20channel-BETA.md-f59e0b)](BETA.md)
-[![Build](https://github.com/gmg-design/WThermostatBeca-gmg/actions/workflows/build.yml/badge.svg)](https://github.com/gmg-design/WThermostatBeca-gmg/actions)
-[![Downloads](https://img.shields.io/github/downloads/gmg-design/WThermostatBeca-gmg/total)](https://github.com/gmg-design/WThermostatBeca-gmg/releases)
+[![Build](https://github.com/gabrielemur/WThermostatBeca-gmg/actions/workflows/build.yml/badge.svg)](https://github.com/gabrielemur/WThermostatBeca-gmg/actions)
+[![Downloads](https://img.shields.io/github/downloads/gabrielemur/WThermostatBeca-gmg/total)](https://github.com/gabrielemur/WThermostatBeca-gmg/releases)
 
 > Based on the work of **Folke Ashberg** ([fashberg/WThermostatBeca](https://github.com/fashberg/WThermostatBeca)) and **Klaus Ahrenberg** ([klausahrenberg/WThermostatBeca](https://github.com/klausahrenberg/WThermostatBeca)), with Web UI design inspired by **WThermostatBeca-labo** ([labodj/WThermostatBeca-labo](https://github.com/labodj/WThermostatBeca-labo)).
 >
@@ -106,7 +106,7 @@ Internally these thermostats contain two chips: a **Sonix `SN8F57083` MCU** runn
 
 ## Quick Start &amp; First Setup
 
-1. **Flash or install firmware**: On devices still running stock Tuya firmware, check [Flashing.md](Flashing.md) (serial flash or Tasmota/OpenSource OTA; recent Tuya stock modules usually require serial flashing). Once WThermostat is installed, download firmware from [Releases](https://github.com/gmg-design/WThermostatBeca-gmg/releases).
+1. **Flash or install firmware**: On devices still running stock Tuya firmware, check [Flashing.md](Flashing.md) (serial flash or Tasmota/OpenSource OTA; recent Tuya stock modules usually require serial flashing). Once WThermostat is installed, download firmware from [Releases](https://github.com/gabrielemur/WThermostatBeca-gmg/releases).
 2. **Connect to setup AP**: Join Wi-Fi **`WThermostat-<chipId>`** (password **`12345678`**) and open `http://192.168.4.1` (or wait for Captive Portal). Enter your 2.4 GHz Wi-Fi (and optional Static IP / MQTT settings), then save &amp; reboot.
 3. **Configure model &amp; clock**: Open `http://<device_ip>/config` → **Settings &amp; Device Tools** → select your **Thermostat Model**, **Temperature Precision** (`0.5` default for most devices), and **Clock &amp; DST** rules. See [Configuration.md](Configuration.md).
 
@@ -131,7 +131,7 @@ Both `.bin` and compressed `.bin.gz` images can be uploaded directly in `/firmwa
 <details>
 <summary>Step-by-step downgrade procedure (back to 1.22-fas or 1.23.beta1-fas)</summary>
 
-1. Download **`wthermostat-minimal-2026.12.5-gmg.bin.gz`** from this fork's [Releases](https://github.com/gmg-design/WThermostatBeca-gmg/releases) and the target firmware from [fashberg/WThermostatBeca/releases](https://github.com/fashberg/WThermostatBeca/releases).
+1. Download **`wthermostat-minimal-2026.12.5-gmg.bin.gz`** from this fork's [Releases](https://github.com/gabrielemur/WThermostatBeca-gmg/releases) and the target firmware from [fashberg/WThermostatBeca/releases](https://github.com/fashberg/WThermostatBeca/releases).
 2. Reboot the device, open `http://<device_ip>/firmware`, upload **`wthermostat-minimal-2026.12.5-gmg.bin.gz`**, and wait ~20s.
 3. Reopen `http://<device_ip>/firmware` (if Wi-Fi fails, `-minimal` activates SoftAP fallback `WThermostat-<chipId>` / `12345678` at `http://192.168.4.1/firmware`). Do **not** save `/wifi` if returning to `1.23.beta1-fas` and wanting settings preserved.
 4. Upload **`wthermostat-1.22-fas.bin.gz`** (or `1.23.beta1-fas.bin.gz`). On `1.22-fas`, EEPROM resets safely to defaults and starts SoftAP `WThermostat-<chipId>` for clean reconfiguration.
@@ -290,7 +290,7 @@ mosquitto_pub -h mqtt -t "home/room/cmnd/things/thermostat/hassdiscovery" -n
 Frontend assets in [`ui/`](ui) are minified and gzipped into C `PROGMEM` arrays (`web_assets_gz.h`) automatically at build time by [`pio/web_assets.py`](pio/web_assets.py) using standard Python 3 — no Node.js/npm toolchain needed.
 
 ```sh
-git clone https://github.com/gmg-design/WThermostatBeca-gmg.git
+git clone https://github.com/gabrielemur/WThermostatBeca-gmg.git
 cd WThermostatBeca-gmg
 
 # Production full firmware (.bin in build_output/firmware/)
@@ -311,6 +311,6 @@ Compress for OTA with `gzip -9 -k build_output/firmware/wthermostat-*.bin`. Auto
 
 ## Reporting Issues
 
-When opening an issue on [GitHub Issues](https://github.com/gmg-design/WThermostatBeca-gmg/issues), please include:
+When opening an issue on [GitHub Issues](https://github.com/gabrielemur/WThermostatBeca-gmg/issues), please include:
 * Firmware version (`2026.12.5-gmg` or earlier), thermostat hardware model (e.g. `BHT-002-GBLW`), and MCU ID from `/info`.
 * Logs from `/logging_weblog` or MQTT (`tele/log`) — remember to remove Wi-Fi/MQTT credentials before posting.

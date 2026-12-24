@@ -163,7 +163,7 @@ const static char HTTP_CONFIG_SAVEANDREBOOT_BUTTON[] PROGMEM = "<div><button typ
 
 const static char HTTP_THERM_INFO[] PROGMEM = R"=====(
 <br>If you have any questions see documentation at<br>
-<a href="https://github.com/gmg-design/WThermostatBeca/blob/master/Configuration.md" target="_blank">https://github.com/gmg-design/WThermostatBeca/blob/master/Configuration.md</a><br><br>
+<a href="https://github.com/gabrielemur/WThermostatBeca-gmg/blob/master/Configuration.md" target="_blank">https://github.com/gabrielemur/WThermostatBeca-gmg/blob/master/Configuration.md</a><br><br>
 )=====";
 
 const static char HTTP_THERM_DEADZONE[] PROGMEM = R"=====(
