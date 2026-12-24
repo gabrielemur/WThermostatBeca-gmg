@@ -1,5 +1,27 @@
 # Changelog
 
+## Version 2026.12.5-gmg (2026-12-24)
+
+**Release:** [`v2026.12.5-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/releases/tag/v2026.12.5-gmg) · **Diff:** [`v2026.12.4-gmg...v2026.12.5-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/compare/v2026.12.4-gmg...v2026.12.5-gmg)
+
+UI refinement release introducing the unslopped **GMG Navy-Slate** theme, inline **Lucide** icon sprite, a cleaner **Maintenance & integrations** submenu on the dashboard, an updated **Minimal** theme stylesheet, and refreshed documentation screenshots (including live **Home Assistant MQTT** device view).
+
+### Full Web UI & Theme Refinements (`ui/`, `docs/images/`)
+* **GMG Navy-Slate theme & Lucide icon sprite (`ui/style.css`, `ui/home.html`, `ui/home.js`, `ui/common.js`, `ui/dial.js`)**: refined dark/light Navy-Slate palette, contrast, spacing, and typography; added an inline SVG Lucide icon sprite used across Mode pills, quick toggles, top actions, and tool links.
+* **Maintenance & integrations submenu (`ui/home.html`, `ui/style.css`)**: grouped **Home Assistant** discovery actions (`Push HA discovery`, `Remove HA discovery`) and **System** actions (`Reinit MCU`, `Reboot device`) inside a collapsible `Maintenance & integrations` submenu under `Settings & device tools`.
+* **Hidden SVG sprite layout fix (`ui/style.css`)**: added `svg[hidden] { display: none; }` so browsers no longer reserve a 150px empty box above the dashboard for the inline SVG sprite.
+
+### Minimal Firmware Update (`lib/WAdapter/WAdapter/WHtmlPages.h`)
+* **Refined GMG Minimal CSS (`PAGE_CSS_GZ`)**: updated the compressed Light/Dark theme CSS bundled into `wthermostat-minimal` (`2,896 → 1,336 B gz` down to `2,700 → 1,233 B gz`).
+
+### Documentation & Screenshots (`README.md`, `Changes.md`, `Flashing.md`, `docs/images/`)
+* Regenerated Web UI and `-minimal` screenshots (`Setup_Main.png`, `Setup_Main_Light.png`, `Setup_Main_Mobile.png`, `Setup_Main_Tools.png`, `Setup_Minimal_Main.png`, `Setup_Minimal_Firmware.png`).
+* Added live **Home Assistant MQTT** device screenshot (`docs/images/hass_mqtt.png`) replacing the placeholder banner in `README.md`.
+
+### Build Sizes (`2026.12.5-gmg`, ESP8266 1 MB)
+* **`wthermostat-2026.12.5-gmg`**: `485,600 B` `.bin` / `346,739 B` `.bin.gz` (Flash `47.0%` / `481,451 B`, RAM `42.2%` / `34,548 B`).
+* **`wthermostat-minimal-2026.12.5-gmg`**: `356,496 B` `.bin` / `255,420 B` `.bin.gz` (Flash `34.4%` / `352,339 B`, RAM `38.2%` / `31,280 B`).
+
 ## Version 2026.12.4-gmg (2026-12-15)
 
 **Release:** [`v2026.12.4-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/releases/tag/v2026.12.4-gmg) · **Diff:** [`v2026.12.3-gmg...v2026.12.4-gmg`](https://github.com/gmg-design/WThermostatBeca-gmg/compare/v2026.12.3-gmg...v2026.12.4-gmg)
