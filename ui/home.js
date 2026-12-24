@@ -17,6 +17,7 @@
   var elStatus = WT.$('#wt-status');
   var elMqtt = WT.$('#wt-mqtt');
   var elPower = WT.$('#wt-power');
+  var elPowerLabel = WT.$('#wt-power-label');
   var elModes = WT.$('#wt-modes');
   var elPresets = WT.$('#wt-presets');
   var elFanCard = WT.$('#wt-fan-card');
@@ -41,8 +42,12 @@
       b.type = 'button';
       b.className = 'seg-btn' + (activeVal === it[0] ? ' active' : '');
       b.setAttribute('data-val', it[0]);
-      b.textContent = it[1];
-      b.disabled = !!(state && state.locked && it[2] !== 'allowLocked');
+      if (it[2]) {
+        b.innerHTML = '<svg class="ico"><use href="#' + it[2] + '"/></svg><span>' + it[1] + '</span>';
+      } else {
+        b.textContent = it[1];
+      }
+      b.disabled = !!(state && state.locked && it[3] !== 'allowLocked');
       b.addEventListener('click', function () { onSelect(it[0]); });
       container.appendChild(b);
     });
@@ -63,7 +68,7 @@
     var stText = 'Idle';
     if (!state.mcuInit) {
       stClass += ' warn';
-      stText = 'MCU Init';
+      stText = 'MCU init';
     } else if (!state.power) {
       stText = 'Standby';
     } else if (state.action === 'heating') {
@@ -71,7 +76,7 @@
       stText = 'Heating';
     } else if (state.mode === 'heat') {
       stClass += ' heat';
-      stText = 'Heat Ready';
+      stText = 'Heat';
     } else if (state.action === 'cooling') {
       stClass += ' cool';
       stText = 'Cooling';
@@ -99,11 +104,15 @@
     app.setAttribute('data-state', dialState || 'idle');
 
     elPower.className = 'power-btn ' + (state.power ? 'is-on' : 'is-off');
-    elPower.textContent = state.power ? 'Power On' : 'Power Off';
+    if (elPowerLabel) {
+      elPowerLabel.textContent = state.power ? 'Power on' : 'Power off';
+    } else {
+      elPower.textContent = state.power ? 'Power on' : 'Power off';
+    }
 
     var modes = state.modelId === 1
-      ? [['off', 'Off'], ['heat', 'Heat'], ['cool', 'Cool'], ['fan_only', 'Fan']]
-      : [['off', 'Off'], ['auto', 'Auto'], ['heat', 'Heat']];
+      ? [['off', 'Off'], ['heat', 'Heat', 'i-flame'], ['cool', 'Cool', 'i-snowflake'], ['fan_only', 'Fan', 'i-fan']]
+      : [['off', 'Off'], ['auto', 'Auto'], ['heat', 'Heat', 'i-flame']];
     renderSegmented(elModes, modes, state.mode, function (val) {
       sendControl({ mode: val });
     });

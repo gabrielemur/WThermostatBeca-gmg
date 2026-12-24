@@ -11,6 +11,27 @@
   <script defer src="/ui/home.js?__VER__"></script>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+    <symbol id="i-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18M10 4 8.75 6.5 6 6m8 14 1.25-2.5L18 18M14 4l1.25 2.5L18 6m-1 15-3-6h-4m7-12-3 6 1.5 3M2 12h6.5L10 9m10 1-1.5 2 1.5 2m2-2h-6.5L14 15M4 10l1.5 2L4 14m3 7 3-6-1.5-3M7 3l3 6h4"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></symbol>
+    <symbol id="i-sched" viewBox="0 0 24 24"><path d="M16 14v2.2l1.6 1M16 2v4M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5M3 10h5M8 2v4"/><circle cx="16" cy="16" r="6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M10 5H3m9 14H3M14 3v4m2 10v4m5-9h-9m9 7h-5m5-14h-7M8 10v4m0-2H3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><path d="M12 19h8M4 17l6-6-6-6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12m5-7-5-5-5 5m14 7v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2M12 2v2m5 16v2M17 2v2M2 12h2M2 17h2M2 7h2m16 5h2m-2 5h2m-2-10h2M7 20v2M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-reboot" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
   <div id="bodyDiv">
     <div id="wt-app">
       <div class="top-bar">
@@ -18,21 +39,21 @@
           <span class="gmg-logo" role="img" aria-label="GMG"></span>
           <div class="brand-text">
             <div class="brand-title"><span id="wt-name">WThermostat</span></div>
-            <div class="brand-sub" id="wt-meta">Loading device...</div>
+            <div class="brand-sub" id="wt-meta">Loading device</div>
           </div>
         </div>
         <div class="top-actions">
-          <span id="wt-status" class="pill"><span class="dot"></span>Loading...</span>
+          <span id="wt-status" class="pill"><span class="dot"></span>Loading</span>
           <span id="wt-mqtt" class="pill" hidden><span class="dot"></span>MQTT</span>
-          <button type="button" class="btn btn-sm" data-theme-toggle>Theme</button>
+          <button type="button" class="btn btn-icon" data-theme-toggle aria-label="Switch color theme" title="Switch color theme"><svg class="ico"><use href="#i-theme"/></svg></button>
         </div>
       </div>
       <div class="circuit-divider" aria-hidden="true">
         <svg viewBox="0 0 800 12" preserveAspectRatio="none">
           <line x1="0" y1="6" x2="260" y2="6" class="cb-blue"/>
-          <circle cx="264" cy="6" r="2.8" class="cb-node-blue"/>
+          <circle cx="264" cy="6" r="2.6" class="cb-node-blue"/>
           <line x1="274" y1="6" x2="510" y2="6" class="cb-orange"/>
-          <circle cx="514" cy="6" r="2.8" class="cb-node-orange"/>
+          <circle cx="514" cy="6" r="2.6" class="cb-node-orange"/>
           <line x1="524" y1="6" x2="800" y2="6" class="cb-blue"/>
         </svg>
       </div>
@@ -41,7 +62,7 @@
           <div id="wt-dial" class="dial"></div>
           <div class="stepper-row">
             <button type="button" id="wt-minus" class="step-btn" aria-label="Decrease target">&minus;</button>
-            <button type="button" id="wt-power" class="power-btn is-off">Power Off</button>
+            <button type="button" id="wt-power" class="power-btn is-off"><svg class="ico"><use href="#i-power"/></svg><span id="wt-power-label">Power off</span></button>
             <button type="button" id="wt-plus" class="step-btn" aria-label="Increase target">+</button>
           </div>
         </div>
@@ -55,53 +76,65 @@
             <div id="wt-presets" class="segments"></div>
           </div>
           <div class="card" id="wt-fan-card" hidden>
-            <div class="card-title">Fan Speed</div>
+            <div class="card-title">Fan speed</div>
             <div id="wt-fans" class="segments"></div>
           </div>
           <div class="card">
             <div class="card-title">Controls</div>
             <div class="toggle-list">
               <div class="toggle-row">
-                <div class="toggle-label"><strong>Keypad Lock</strong><small>Disable physical touch buttons</small></div>
-                <button type="button" id="wt-lock" class="toggle-btn" aria-pressed="false"></button>
+                <div class="toggle-info">
+                  <svg class="ico"><use href="#i-lock"/></svg>
+                  <div class="toggle-label"><strong>Keypad lock</strong><small>Disable physical touch buttons</small></div>
+                </div>
+                <button type="button" id="wt-lock" class="toggle-btn" aria-pressed="false" aria-label="Toggle keypad lock"></button>
               </div>
               <div class="toggle-row">
-                <div class="toggle-label"><strong>Eco Mode</strong><small>Away energy-saving target</small></div>
-                <button type="button" id="wt-eco" class="toggle-btn" aria-pressed="false"></button>
+                <div class="toggle-info">
+                  <svg class="ico"><use href="#i-leaf"/></svg>
+                  <div class="toggle-label"><strong>Eco mode</strong><small>Away energy-saving target</small></div>
+                </div>
+                <button type="button" id="wt-eco" class="toggle-btn" aria-pressed="false" aria-label="Toggle eco mode"></button>
               </div>
               <div class="toggle-row">
-                <div class="toggle-label"><strong>Switch Back to Auto</strong><small>Resume schedule on next period</small></div>
-                <button type="button" id="wt-switch-auto" class="toggle-btn" aria-pressed="false"></button>
+                <div class="toggle-info">
+                  <svg class="ico"><use href="#i-repeat"/></svg>
+                  <div class="toggle-label"><strong>Switch back to auto</strong><small>Resume schedule on next period</small></div>
+                </div>
+                <button type="button" id="wt-switch-auto" class="toggle-btn" aria-pressed="false" aria-label="Toggle switch back to auto"></button>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="program-card">
-        <div class="program-meta">
-          <strong>Schedule Program</strong>
-          <span id="wt-next-sched">Loading schedule...</span>
+        <div class="program-info">
+          <svg class="ico"><use href="#i-sched"/></svg>
+          <div class="program-meta">
+            <strong>Schedule program</strong>
+            <span id="wt-next-sched">Loading schedule</span>
+          </div>
         </div>
-        <a class="btn btn-sm btn-orange" href="/thermostat_schedules">Edit Schedules</a>
+        <a class="btn btn-sm btn-primary" href="/thermostat_schedules">Edit schedules</a>
       </div>
       <details class="tools">
-        <summary>Settings &amp; Device Tools</summary>
+        <summary><span>Settings &amp; device tools</span><svg class="ico chev"><use href="#i-chev"/></svg></summary>
         <div class="tools-body">
           <div class="nav-grid">
-            <a class="btn" href="/thermostat_schedules">Schedules</a>
-            <a class="btn" href="/thermostat">Thermostat Config</a>
-            <a class="btn" href="/clock">Clock &amp; NTP</a>
-            <a class="btn" href="/wifi">Wi-Fi &amp; MQTT</a>
-            <a class="btn" href="/logging">Logging Config</a>
-            <a class="btn" href="/logging_weblog">Live Weblog</a>
-            <a class="btn" href="/info">Device Info</a>
-            <a class="btn" href="/firmware">Firmware OTA</a>
-            <a class="btn btn-danger" href="/thermostat_reinit">Reinit MCU</a>
-            <a class="btn btn-danger" href="/reset" onclick="return confirm('Reboot thermostat?')">Reboot Device</a>
+            <a class="btn nav-item" href="/thermostat_schedules"><svg class="ico"><use href="#i-sched"/></svg><span>Schedules</span></a>
+            <a class="btn nav-item" href="/thermostat"><svg class="ico"><use href="#i-sliders"/></svg><span>Thermostat config</span></a>
+            <a class="btn nav-item" href="/clock"><svg class="ico"><use href="#i-clock"/></svg><span>Clock &amp; NTP</span></a>
+            <a class="btn nav-item" href="/wifi"><svg class="ico"><use href="#i-wifi"/></svg><span>Wi-Fi &amp; MQTT</span></a>
+            <a class="btn nav-item" href="/logging"><svg class="ico"><use href="#i-log"/></svg><span>Logging config</span></a>
+            <a class="btn nav-item" href="/logging_weblog"><svg class="ico"><use href="#i-term"/></svg><span>Live weblog</span></a>
+            <a class="btn nav-item" href="/info"><svg class="ico"><use href="#i-info"/></svg><span>Device info</span></a>
+            <a class="btn nav-item" href="/firmware"><svg class="ico"><use href="#i-upload"/></svg><span>Firmware OTA</span></a>
+            <a class="btn nav-item btn-danger" href="/thermostat_reinit"><svg class="ico"><use href="#i-cpu"/></svg><span>Reinit MCU</span></a>
+            <a class="btn nav-item btn-danger" href="/reset" onclick="return confirm('Reboot thermostat?')"><svg class="ico"><use href="#i-reboot"/></svg><span>Reboot device</span></a>
           </div>
           <div id="wt-hass-actions" class="action-bar" hidden>
-            <button type="button" id="wt-hass-add" class="btn btn-sm">Push HA Discovery</button>
-            <button type="button" id="wt-hass-del" class="btn btn-sm btn-danger">Remove HA Discovery</button>
+            <button type="button" id="wt-hass-add" class="btn btn-sm">Push HA discovery</button>
+            <button type="button" id="wt-hass-del" class="btn btn-sm btn-danger">Remove HA discovery</button>
           </div>
           <div id="wt-toast" class="toast"></div>
         </div>

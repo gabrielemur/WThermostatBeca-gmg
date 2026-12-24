@@ -38,19 +38,18 @@
         '<defs>' +
           '<linearGradient id="gmgHeatGrad" x1="0%" y1="100%" x2="100%" y2="0%">' +
             '<stop offset="0%" stop-color="#D94800"/>' +
-            '<stop offset="50%" stop-color="#FF6A00"/>' +
-            '<stop offset="100%" stop-color="#FFA200"/>' +
+            '<stop offset="55%" stop-color="#FF6A00"/>' +
+            '<stop offset="100%" stop-color="#FF9100"/>' +
           '</linearGradient>' +
           '<linearGradient id="gmgBlueGrad" x1="0%" y1="100%" x2="100%" y2="0%">' +
             '<stop offset="0%" stop-color="#0057B8"/>' +
-            '<stop offset="55%" stop-color="#0088FF"/>' +
-            '<stop offset="100%" stop-color="#38B6FF"/>' +
+            '<stop offset="100%" stop-color="#0088FF"/>' +
           '</linearGradient>' +
         '</defs>' +
         '<g class="dial-ticks"></g>' +
         '<path class="dial-track"></path>' +
         '<path class="dial-progress"></path>' +
-        '<circle class="dial-thumb" r="8.5"></circle>' +
+        '<circle class="dial-thumb" r="8"></circle>' +
       '</svg>' +
       '<div class="dial-center">' +
         '<div class="dial-mode-label">---</div>' +
@@ -195,13 +194,13 @@
         else if (st.ecoMode || st.preset === 'away') dialState = 'eco';
         el.setAttribute('data-state', dialState);
 
-        var label = !st.power ? 'Power Off'
+        var label = !st.power ? 'Power off'
           : (st.action === 'heating' ? 'Heating'
           : (st.action === 'cooling' ? 'Cooling'
-          : (st.action === 'fan' ? 'Fan Only'
-          : (st.mode === 'heat' ? 'Heat Mode'
-          : (st.mode === 'cool' ? 'Cool Mode'
-          : (st.mode === 'auto' ? 'Auto Schedule'
+          : (st.action === 'fan' ? 'Fan only'
+          : (st.mode === 'heat' ? 'Heat mode'
+          : (st.mode === 'cool' ? 'Cool mode'
+          : (st.mode === 'auto' ? 'Auto schedule'
           : (st.ecoMode ? 'Eco / Away' : 'Idle')))))));
         modeLabel.textContent = label;
 

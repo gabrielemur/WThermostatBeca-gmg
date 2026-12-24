@@ -103,8 +103,12 @@
       var effective = theme === 'auto'
         ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
         : theme;
-      btn.textContent = effective === 'light' ? 'Dark UI' : 'Light UI';
-      btn.title = 'Switch color theme';
+      var label = effective === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+      if (!btn.querySelector('svg')) {
+        btn.textContent = effective === 'light' ? 'Dark UI' : 'Light UI';
+      }
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
     });
   }
 
