@@ -614,13 +614,21 @@ hr {
 
 .seg-btn[data-val="heat"].active .ico { color: #FFFFFF; }
 
-.seg-btn[data-val="cool"].active {
+.seg-btn[data-val="cool"].active,
+.seg-btn[data-val="auto"].active {
   background: var(--cool);
   border-color: var(--cool);
   color: #FFFFFF;
 }
 
-.seg-btn[data-val="cool"].active .ico { color: #FFFFFF; }
+.seg-btn[data-val="cool"].active .ico,
+.seg-btn[data-val="auto"].active .ico { color: #FFFFFF; }
+
+.seg-btn[data-val="off"].active {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text-2);
+}
 
 /* Switch / toggle rows with fixed icon column */
 .toggle-list {

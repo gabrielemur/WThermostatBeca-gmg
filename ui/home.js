@@ -112,7 +112,7 @@
 
     var modes = state.modelId === 1
       ? [['off', 'Off'], ['heat', 'Heat', 'i-flame'], ['cool', 'Cool', 'i-snowflake'], ['fan_only', 'Fan', 'i-fan']]
-      : [['off', 'Off'], ['auto', 'Auto'], ['heat', 'Heat', 'i-flame']];
+      : [['off', 'Off'], ['auto', 'Auto', 'i-repeat'], ['heat', 'Heat', 'i-flame']];
     renderSegmented(elModes, modes, state.mode, function (val) {
       sendControl({ mode: val });
     });
