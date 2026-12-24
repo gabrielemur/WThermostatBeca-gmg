@@ -534,17 +534,15 @@ hr {
 }
 
 .power-btn.is-on {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-fg);
-  box-shadow: var(--highlight);
+  background: var(--cool-soft);
+  border-color: var(--cool);
+  color: var(--cool);
 }
 
 #wt-app[data-state="heat"] .power-btn.is-on {
-  background: var(--heat);
+  background: var(--heat-soft);
   border-color: var(--heat);
-  color: #FFFFFF;
-  box-shadow: var(--highlight);
+  color: var(--heat);
 }
 
 .power-btn.is-off {
@@ -607,22 +605,22 @@ hr {
 .seg-btn.active .ico { color: var(--accent); }
 
 .seg-btn[data-val="heat"].active {
-  background: var(--heat);
+  background: var(--heat-soft);
   border-color: var(--heat);
-  color: #FFFFFF;
+  color: var(--heat);
 }
 
-.seg-btn[data-val="heat"].active .ico { color: #FFFFFF; }
+.seg-btn[data-val="heat"].active .ico { color: var(--heat); }
 
 .seg-btn[data-val="cool"].active,
 .seg-btn[data-val="auto"].active {
-  background: var(--cool);
+  background: var(--cool-soft);
   border-color: var(--cool);
-  color: #FFFFFF;
+  color: var(--cool);
 }
 
 .seg-btn[data-val="cool"].active .ico,
-.seg-btn[data-val="auto"].active .ico { color: #FFFFFF; }
+.seg-btn[data-val="auto"].active .ico { color: var(--cool); }
 
 .seg-btn[data-val="off"].active {
   background: var(--surface-2);

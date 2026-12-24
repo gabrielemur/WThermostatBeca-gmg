@@ -19,6 +19,7 @@
   var elPower = WT.$('#wt-power');
   var elPowerLabel = WT.$('#wt-power-label');
   var elModes = WT.$('#wt-modes');
+  var elPresetCard = WT.$('#wt-preset-card');
   var elPresets = WT.$('#wt-presets');
   var elFanCard = WT.$('#wt-fan-card');
   var elFans = WT.$('#wt-fans');
@@ -117,12 +118,18 @@
       sendControl({ mode: val });
     });
 
-    var presets = state.modelId === 1
-      ? [['none', 'Manual'], ['away', 'Eco'], ['scheduler', 'Schedule']]
-      : [['none', 'Normal'], ['away', 'Eco / Away']];
-    renderSegmented(elPresets, presets, state.preset || 'none', function (val) {
-      sendControl({ preset: val });
-    });
+    if (state.modelId === 1) {
+      if (elPresetCard) elPresetCard.hidden = false;
+      renderSegmented(elPresets, [
+        ['none', 'Manual'],
+        ['away', 'Eco'],
+        ['scheduler', 'Schedule']
+      ], state.preset || 'none', function (val) {
+        sendControl({ preset: val });
+      });
+    } else if (elPresetCard) {
+      elPresetCard.hidden = true;
+    }
 
     if (state.modelId === 1) {
       elFanCard.hidden = false;
