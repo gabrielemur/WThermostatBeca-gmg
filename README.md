@@ -9,9 +9,7 @@ Local open-source firmware replacing Tuya's cloud module software on **ESP8266-b
 [![Build](https://github.com/gabrielemur/WThermostatBeca-gmg/actions/workflows/build.yml/badge.svg)](https://github.com/gabrielemur/WThermostatBeca-gmg/actions)
 [![Downloads](https://img.shields.io/github/downloads/gabrielemur/WThermostatBeca-gmg/total)](https://github.com/gabrielemur/WThermostatBeca-gmg/releases)
 
-> Based on the work of **Folke Ashberg** ([fashberg/WThermostatBeca](https://github.com/fashberg/WThermostatBeca)) and **Klaus Ahrenberg** ([klausahrenberg/WThermostatBeca](https://github.com/klausahrenberg/WThermostatBeca)), with Web UI design inspired by **WThermostatBeca-labo** ([labodj/WThermostatBeca-labo](https://github.com/labodj/WThermostatBeca-labo)).
->
-> Looking for upcoming pre-release builds or beta testing notes? See **[BETA.md](BETA.md)** — this README always tracks the latest stable release only.
+> Based on the work of **Folke Ashberg** ([fashberg/WThermostatBeca](https://github.com/fashberg/WThermostatBeca)) and **Klaus Ahrenberg** ([klausahrenberg/WThermostatBeca](https://github.com/klausahrenberg/WThermostatBeca)).
 
 ---
 
@@ -156,73 +154,6 @@ Both `.bin` and compressed `.bin.gz` images can be uploaded directly in `/firmwa
 <p>
   <img src="docs/images/hass_mqtt.png" width="760" alt="Home Assistant MQTT device view for Termostato1 (BHT-002-GxLW)">
 </p>
-
-<details>
-<summary>Manual MQTT climate YAML examples (if not using Autodiscovery)</summary>
-
-**Heating (`BHT-002`):**
-
-```yaml
-mqtt:
-  climate:
-    - name: Room Thermostat
-      availability_topic: "home/room/tele/LWT"
-      payload_available: "Online"
-      payload_not_available: "Offline"
-      action_topic: "home/room/stat/things/thermostat/properties"
-      action_template: "{{value_json.action}}"
-      temperature_command_topic: "home/room/cmnd/things/thermostat/properties/targetTemperature"
-      temperature_state_topic: "home/room/stat/things/thermostat/properties"
-      temperature_state_template: "{{value_json.targetTemperature}}"
-      current_temperature_topic: "home/room/stat/things/thermostat/properties"
-      current_temperature_template: "{{value_json.temperature}}"
-      mode_command_topic: "home/room/cmnd/things/thermostat/properties/mode"
-      mode_state_topic: "home/room/stat/things/thermostat/properties"
-      mode_state_template: "{{value_json.mode}}"
-      modes: ["heat", "auto", "off"]
-      preset_mode_command_topic: "home/room/cmnd/things/thermostat/properties/preset"
-      preset_mode_state_topic: "home/room/stat/things/thermostat/properties"
-      preset_mode_value_template: "{{value_json.preset}}"
-      preset_modes: ["away"]
-      min_temp: 5
-      max_temp: 35
-      temp_step: 0.5
-```
-
-**Air Conditioning (`BAC-002-ALW`):**
-
-```yaml
-mqtt:
-  climate:
-    - name: Bedroom AC Control
-      availability_topic: "home/bedroom/tele/LWT"
-      payload_available: "Online"
-      payload_not_available: "Offline"
-      action_topic: "home/bedroom/stat/things/thermostat/properties"
-      action_template: "{{value_json.action}}"
-      temperature_command_topic: "home/bedroom/cmnd/things/thermostat/properties/targetTemperature"
-      temperature_state_topic: "home/bedroom/stat/things/thermostat/properties"
-      temperature_state_template: "{{value_json.targetTemperature}}"
-      current_temperature_topic: "home/bedroom/stat/things/thermostat/properties"
-      current_temperature_template: "{{value_json.temperature}}"
-      mode_command_topic: "home/bedroom/cmnd/things/thermostat/properties/mode"
-      mode_state_topic: "home/bedroom/stat/things/thermostat/properties"
-      mode_state_template: "{{value_json.mode}}"
-      fan_mode_command_topic: "home/bedroom/cmnd/things/thermostat/properties/fanMode"
-      fan_mode_state_topic: "home/bedroom/stat/things/thermostat/properties"
-      fan_mode_state_template: "{{'None' if value_json.fanMode in ('','none') else value_json.fanMode}}"
-      fan_modes: ["auto", "low", "medium", "high"]
-      modes: ["heat", "cool", "fan_only", "off"]
-      preset_mode_command_topic: "home/bedroom/cmnd/things/thermostat/properties/preset"
-      preset_mode_state_topic: "home/bedroom/stat/things/thermostat/properties"
-      preset_mode_value_template: "{{value_json.preset}}"
-      preset_modes: ["away", "scheduler"]
-      min_temp: 10
-      max_temp: 35
-      temp_step: 0.5
-```
-
-</details>
 
 ---
 
