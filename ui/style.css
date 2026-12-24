@@ -798,6 +798,68 @@ hr {
   color: var(--danger);
 }
 
+/* Nested maintenance & integrations submenu */
+.tools-sub {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.tools-sub summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  transition: color 140ms var(--ease), background-color 140ms var(--ease);
+}
+
+.tools-sub summary:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.tools-sub summary::-webkit-details-marker { display: none; }
+
+.tools-sub summary .chev {
+  color: var(--muted);
+  transition: transform 180ms var(--ease);
+}
+
+.tools-sub[open] summary .chev {
+  transform: rotate(180deg);
+}
+
+.tools-sub-body {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sub-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sub-group[hidden] {
+  display: none;
+}
+
+.sub-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
 .action-bar {
   display: flex;
   flex-wrap: wrap;

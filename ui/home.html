@@ -129,13 +129,26 @@
             <a class="btn nav-item" href="/logging_weblog"><svg class="ico"><use href="#i-term"/></svg><span>Live weblog</span></a>
             <a class="btn nav-item" href="/info"><svg class="ico"><use href="#i-info"/></svg><span>Device info</span></a>
             <a class="btn nav-item" href="/firmware"><svg class="ico"><use href="#i-upload"/></svg><span>Firmware OTA</span></a>
-            <a class="btn nav-item btn-danger" href="/thermostat_reinit"><svg class="ico"><use href="#i-cpu"/></svg><span>Reinit MCU</span></a>
-            <a class="btn nav-item btn-danger" href="/reset" onclick="return confirm('Reboot thermostat?')"><svg class="ico"><use href="#i-reboot"/></svg><span>Reboot device</span></a>
           </div>
-          <div id="wt-hass-actions" class="action-bar" hidden>
-            <button type="button" id="wt-hass-add" class="btn btn-sm">Push HA discovery</button>
-            <button type="button" id="wt-hass-del" class="btn btn-sm btn-danger">Remove HA discovery</button>
-          </div>
+          <details class="tools-sub">
+            <summary><span>Maintenance &amp; integrations</span><svg class="ico chev"><use href="#i-chev"/></svg></summary>
+            <div class="tools-sub-body">
+              <div id="wt-hass-actions" class="sub-group" hidden>
+                <div class="sub-label">Home Assistant</div>
+                <div class="action-bar">
+                  <button type="button" id="wt-hass-add" class="btn btn-sm">Push HA discovery</button>
+                  <button type="button" id="wt-hass-del" class="btn btn-sm btn-danger">Remove HA discovery</button>
+                </div>
+              </div>
+              <div class="sub-group">
+                <div class="sub-label">System</div>
+                <div class="action-bar">
+                  <a class="btn btn-sm btn-danger" href="/thermostat_reinit"><svg class="ico"><use href="#i-cpu"/></svg><span>Reinit MCU</span></a>
+                  <a class="btn btn-sm btn-danger" href="/reset" onclick="return confirm('Reboot thermostat?')"><svg class="ico"><use href="#i-reboot"/></svg><span>Reboot device</span></a>
+                </div>
+              </div>
+            </div>
+          </details>
           <div id="wt-toast" class="toast"></div>
         </div>
       </details>
