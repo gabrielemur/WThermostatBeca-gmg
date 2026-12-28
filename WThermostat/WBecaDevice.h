@@ -1700,7 +1700,7 @@ public:
 		}
 		String remVal;
 		bool remove = getParamVal(request, "remove", remVal) && parseBoolParam(remVal);
-		bool ok = sendMqttHassAutodiscover(remove);
+		bool ok = network->sendMqttHassAutodiscover(remove);
 		String body = F("{\"ok\":");
 		body += (ok ? F("true") : F("false"));
 		body += F(",\"removed\":");

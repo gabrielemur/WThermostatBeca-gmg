@@ -6,6 +6,7 @@
 #include "WClock.h"
 #include "WLogDevice.h"
 #include "WMdns.h"
+#include "WUpdateChecker.h"
 #include "../lib/WAdapter/WAdapter/WNetworkDevice.h"
 #endif
 #define APPLICATION "WThermostat"
@@ -48,6 +49,7 @@ WLogDevice *logDevice;
 WBecaDevice *becaDevice;
 WClock *wClock;
 WMdnsDevice *mdnsDevice;
+WUpdateChecker *updateChecker;
 #endif
 
 void setup() {
@@ -122,12 +124,16 @@ void setup() {
     network->addDevice(logDevice);
     network->log()->trace(F("Loading LogDevice Done (%d)"), ESP.getMaxFreeBlockSize());
 
-    // mDNS responder & settings (must remain last to keep existing EEPROM offsets intact)
+    // mDNS responder & settings (must remain before updateChecker to keep existing EEPROM offsets intact)
     mdnsDevice = new WMdnsDevice(network);
     network->addDevice(mdnsDevice);
     becaDevice->setMdnsDevice(mdnsDevice);
 
-    if (!network->getSettings()->getSettingsNetworkIsCurrent() || !network->getSettings()->getSettingsApplicationIsCurrent() || mdnsDevice->needsSave()){
+    // Nightly firmware update checker (must remain last to keep existing EEPROM offsets intact)
+    updateChecker = new WUpdateChecker(network, wClock);
+    network->addDevice(updateChecker);
+
+    if (!network->getSettings()->getSettingsNetworkIsCurrent() || !network->getSettings()->getSettingsApplicationIsCurrent() || mdnsDevice->needsSave() || updateChecker->needsSave()){
         network->deleteSettingsOld();
         network->log()->trace(F("Writing Config (%d)"), ESP.getMaxFreeBlockSize());
         #ifndef DEBUG
@@ -139,7 +145,11 @@ void setup() {
 
     network->setOnMqttHassAutodiscover([](bool removeDiscovery) {
         // https://www.home-assistant.io/integrations/climate.mqtt/
-        return becaDevice->sendMqttHassAutodiscover(removeDiscovery);
+        bool ok = becaDevice->sendMqttHassAutodiscover(removeDiscovery);
+        if (updateChecker && !updateChecker->publishHassDiscovery(removeDiscovery)) {
+            ok = false;
+        }
+        return ok;
     });
 #else
     network->deleteSettingsOld();

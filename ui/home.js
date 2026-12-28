@@ -272,6 +272,32 @@
     });
   }
 
+  var btnUpdCheck = WT.$('#wt-upd-check');
+  if (btnUpdCheck) {
+    btnUpdCheck.addEventListener('click', function () {
+      setToast('Checking GitHub for updates...', '');
+      WT.postForm('/api/update/check', {})
+        .then(function () {
+          setTimeout(function () {
+            WT.getJson('/api/update', {})
+              .then(function (u) {
+                if (u.lastError) {
+                  setToast('Update check error: ' + u.lastError, 'err');
+                } else if (u.updateAvailable) {
+                  setToast('New firmware available: ' + u.latestVersion, 'ok');
+                } else if (u.latestVersion) {
+                  setToast('Up to date (' + u.latestVersion + ')', 'ok');
+                } else {
+                  setToast('Update check still running...', '');
+                }
+              })
+              .catch(function (e) { setToast('Status failed: ' + e.message, 'err'); });
+          }, 3500);
+        })
+        .catch(function (e) { setToast('Check failed: ' + e.message, 'err'); });
+    });
+  }
+
   var initAttr = app.getAttribute('data-init');
   if (initAttr) {
     try {
