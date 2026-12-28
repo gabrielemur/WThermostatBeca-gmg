@@ -63,6 +63,14 @@ jobs:
         run: |
           printf "[common]\nappversion = %s\n" "${{ env.RELEASE_VERSION }}" > platformio_override.ini
 
+      - name: Run Host Unit & UI Tests
+        shell: bash
+        run: |
+          python3 test/extract_helpers.py --out /tmp/wt_test_extracted.h
+          g++ -std=c++14 -Wall -Wextra -I/tmp test/test_logic.cpp -o /tmp/wt_test_logic
+          /tmp/wt_test_logic
+          python3 test/test_ui.py
+
       - name: Run Checks
         continue-on-error: true
         env:
