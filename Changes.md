@@ -21,9 +21,13 @@ Beta prerelease introducing configurable nightly firmware update checking agains
 * Added **Update check** (`/update`) link under *Settings & device tools*.
 * Added **Check updates** button inside *Maintenance & integrations → System* with live toast feedback.
 
+### Build Sizes (`2026.12.7-beta1-gmg`, ESP8266 1 MB)
+* **`wthermostat-2026.12.7-beta1-gmg`**: `598,384 B` `.bin` (`584.4 KiB`) / `431,305 B` `.bin.gz` (`421.2 KiB`) — **+112,704 B (+23.2%)** vs `2026.12.6-gmg` (due to `WiFiClientSecure` / BearSSL).
+* **`wthermostat-minimal-2026.12.7-beta1-gmg`**: `356,496 B` `.bin` (`348.1 KiB`) / `255,440 B` `.bin.gz` (`249.5 KiB`) — unchanged vs `2026.12.6-gmg`.
+
 ### Notes
 * This is a **notification-only** beta (firmware flashing remains manual via `/firmware`).
-* Because direct HTTPS uses `WiFiClientSecure` (BearSSL), check the CI-built `.bin` size and runtime heap logs (`heap=...`, `maxBlk=...`) before deploying to production thermostats.
+* Because `485 KB + 598 KB` exceeds the 1 MB flash ceiling, **direct OTA from `2026.12.6-gmg` does not fit** without going through `wthermostat-minimal` first. Verify runtime heap logs (`heap=...`, `maxBlk=...`) before deploying to production thermostats.
 
 ## Version 2026.12.6-gmg (2026-12-28)
 

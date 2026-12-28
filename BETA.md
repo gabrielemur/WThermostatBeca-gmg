@@ -4,12 +4,19 @@
 
 ## Current Beta Status
 
-**There is currently no active beta release.**
+**Active beta pre-release:** **[`2026.12.7-beta1-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.7-beta1-gmg)** (`2026-12-28`, branch `feat/firmware-autodiscovery`) · **Diff:** [`v2026.12.6-gmg...v2026.12.7-beta1-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/compare/v2026.12.6-gmg...v2026.12.7-beta1-gmg)
 
-The previous beta (`2026.12.1-beta1-gmg`) has been promoted to stable release **[`2026.12.1-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.1-gmg)**:
-* Use the stable documentation in [`README.md`](README.md).
-* Review the full release notes in [`Changes.md`](Changes.md).
-* Download official stable binaries from [Latest Releases](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/latest) (all pre-releases and archives are visible on [GitHub Releases](https://github.com/gabrielemur/WThermostatBeca-gmg/releases)).
+* **Nightly GitHub Release Update Check** (`WThermostat/WUpdateChecker.h`): configurable hour/minute (default `03:00` local NTP time), Beta/RC prerelease toggle, custom HTTP/HTTPS release API URL, low-RAM streaming JSON parser, EEPROM-safe (`494 / 512` bytes total with magic byte `0xA6`).
+* **Home Assistant native `update` entity**: publishes `homeassistant/update/<idx>_firmware/config` and retained state JSON on `~/stat/things/update/properties` (`installed_version`, `latest_version`, `release_url`, `release_summary`).
+* **Web UI & API**: `/update` config page, `GET /api/update`, `POST /api/update/check`, `POST /api/update/config`, **Update check** link and **Check updates** button inside *Maintenance & integrations → System*.
+* **Notification-only**: firmware flashing remains manual via `/firmware`.
+
+> **Build Size & OTA Warning (ESP8266 1 MB):**
+> * `wthermostat-2026.12.7-beta1-gmg.bin`: **`598,384 B` (584.4 KiB)** / `.bin.gz`: **`431,305 B` (421.2 KiB)** (**+112,704 B / +110.1 KiB** vs `2026.12.6-gmg`, due to `WiFiClientSecure` / BearSSL for direct HTTPS).
+> * `wthermostat-minimal-2026.12.7-beta1-gmg.bin`: **`356,496 B` (348.1 KiB)** / `.bin.gz`: **`255,440 B` (249.5 KiB)** (unchanged vs `2026.12.6-gmg`).
+> * Because `485 KB + 598 KB` exceeds the 1 MB flash ceiling, **direct OTA from `2026.12.6-gmg` does not fit**; testing requires flashing via `wthermostat-minimal` first (and checking runtime `heap=...`, `maxBlk=...` logs).
+
+Download pre-release binaries from [GitHub Releases (`v2026.12.7-beta1-gmg`)](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.7-beta1-gmg). Stable documentation remains in [`README.md`](README.md).
 
 ---
 
@@ -40,4 +47,5 @@ When a new beta pre-release is published here:
 
 | Beta Version | Date | Status | Highlights |
 | :--- | :--- | :--- | :--- |
+| `2026.12.7-beta1-gmg` | 2026-12-28 | Active pre-release ([`v2026.12.7-beta1-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.7-beta1-gmg)) | Nightly GitHub Release update check (`WUpdateChecker.h`), Beta/RC toggle, streaming JSON parser, native Home Assistant MQTT `update` entity with changelog, `/update` config page & API, **Update check** / **Check updates** Web UI controls. `.bin`: `598,384 B` (BearSSL HTTPS). |
 | `2026.12.1-beta1-gmg` | 2026-12-10 | Promoted to stable **[`2026.12.1-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.1-gmg)** | Modular Dark/Light Web UI (`/config`), 270° SVG rotary dial, HTTP JSON & Control API (`/api/state`, `/api/control`, `/api/hassdiscovery`), tabbed 24h timeline schedule editor with validation/rollback, WebLog controls, and fixed `/things/thermostat/schedules`. |
