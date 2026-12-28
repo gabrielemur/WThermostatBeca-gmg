@@ -1,5 +1,30 @@
 # Changelog
 
+## Version 2026.12.7-beta1-gmg (2026-12-28) — Beta
+
+**Release:** [`v2026.12.7-beta1-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.7-beta1-gmg) · **Diff:** [`v2026.12.6-gmg...v2026.12.7-beta1-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/compare/v2026.12.6-gmg...v2026.12.7-beta1-gmg)
+
+Beta prerelease introducing configurable nightly firmware update checking against GitHub Releases and a native Home Assistant MQTT `update` entity with release notes/changelog.
+
+### Firmware Update Check (`WThermostat/WUpdateChecker.h`, `WThermostat/WThermostat.cpp`)
+* **Nightly scheduled check**: added `WUpdateChecker` (excluded from `wthermostat-minimal`) using `WClock` local NTP time, configurable hour/minute (default `03:00`), once-per-day execution with up to 3 retries spaced 15 minutes apart.
+* **Direct GitHub Releases check + Beta/RC toggle**: queries `/releases/latest` for stable releases or `/releases?per_page=5` when **Include Beta / RC prereleases** is enabled. Supports custom HTTP/HTTPS release API URLs (empty = default GitHub repo API).
+* **Low-RAM streaming JSON parser**: parses GitHub release responses directly from the socket stream, skipping drafts and nested objects (`author`, `assets`), stripping leading `v` from `tag_name`, and truncating `body` to 250 characters for `release_summary`.
+* **EEPROM-safe persistence**: appended **100 bytes** after `WMdnsDevice` (`494 / 512` bytes total) with magic byte `0xA6` so upgrades from `2026.12.6-gmg` preserve all existing settings.
+* **Web API & config page**: added `/update` configuration page and endpoints `GET /api/update`, `POST /api/update/check` (async flag executed in `loop()`), and `POST /api/update/config`.
+
+### Home Assistant MQTT Discovery (`WThermostat/WUpdateChecker.h`, `WThermostat/WBecaDevice.h`)
+* **Native `update` entity**: publishes `homeassistant/update/<idx>_firmware/config` and retained state JSON on `~/stat/things/update/properties` (`installed_version`, `latest_version`, `release_url`, `release_summary`).
+* **Unified discovery button**: updated `/api/hassdiscovery` in `WBecaDevice.h` to call `network->sendMqttHassAutodiscover(remove)` so UI push/remove actions also manage the new `update` entity.
+
+### Web UI (`ui/home.html`, `ui/home.js`)
+* Added **Update check** (`/update`) link under *Settings & device tools*.
+* Added **Check updates** button inside *Maintenance & integrations → System* with live toast feedback.
+
+### Notes
+* This is a **notification-only** beta (firmware flashing remains manual via `/firmware`).
+* Because direct HTTPS uses `WiFiClientSecure` (BearSSL), check the CI-built `.bin` size and runtime heap logs (`heap=...`, `maxBlk=...`) before deploying to production thermostats.
+
 ## Version 2026.12.6-gmg (2026-12-28)
 
 **Release:** [`v2026.12.6-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.6-gmg) · **Diff:** [`v2026.12.5-gmg...v2026.12.6-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/compare/v2026.12.5-gmg...v2026.12.6-gmg)
