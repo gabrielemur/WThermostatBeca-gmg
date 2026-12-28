@@ -1,5 +1,20 @@
 # Changelog
 
+## Version 2026.12.6-gmg (2026-12-28)
+
+**Release:** [`v2026.12.6-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.6-gmg) · **Diff:** [`v2026.12.5-gmg...v2026.12.6-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/compare/v2026.12.5-gmg...v2026.12.6-gmg)
+
+UI refinement release distinguishing active heating/cooling from idle modes on the dial, switching active mode/power buttons to soft-tint styling, adding a distinct GMG blue style and repeat icon for `Auto`, and hiding the duplicate Preset card on `BHT-002`.
+
+### Web UI Refinements (`ui/dial.js`, `ui/home.html`, `ui/home.js`, `ui/style.css`)
+* **Idle vs active dial state (`ui/dial.js`, `ui/home.js`, `ui/style.css`)**: dial and status pill now distinguish idle states (`Heat · Idle`, `Cool · Idle`, `Auto · Idle` with neutral muted arc/thumb) from active `heating` / `cooling` / `fan` states.
+* **Soft-tint active controls & `Auto` styling (`ui/style.css`, `ui/home.js`)**: replaced solid active fills on Power and Mode buttons with soft-tint borders/backgrounds (`--heat-soft`, `--cool-soft`), added neutral styling for active `Off`, and gave active `Auto` mode a distinct GMG blue style with the `i-repeat` icon.
+* **Cleaner `BHT-002` dashboard (`ui/home.html`, `ui/home.js`)**: hid the duplicate **Preset** card (`#wt-preset-card`) on `BHT-002` models where **Eco mode** is already available as a quick toggle; kept **Preset** visible on `BAC-002-ALW`.
+
+### Build Sizes (`2026.12.6-gmg`, ESP8266 1 MB)
+* **`wthermostat-2026.12.6-gmg`**: `485,680 B` `.bin` / `346,840 B` `.bin.gz` (Flash `47.0%` / `481,531 B`, RAM `42.2%` / `34,548 B`).
+* **`wthermostat-minimal-2026.12.6-gmg`**: `356,496 B` `.bin` / `255,421 B` `.bin.gz` (Flash `34.4%` / `352,339 B`, RAM `38.2%` / `31,280 B`).
+
 ## Version 2026.12.5-gmg (2026-12-24)
 
 **Release:** [`v2026.12.5-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/releases/tag/v2026.12.5-gmg) · **Diff:** [`v2026.12.4-gmg...v2026.12.5-gmg`](https://github.com/gabrielemur/WThermostatBeca-gmg/compare/v2026.12.4-gmg...v2026.12.5-gmg)
